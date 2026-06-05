@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta al padre — Nota visual</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #f5f0e8;
+    font-family: 'EB Garamond', Georgia, serif;
+    color: #1a1209;
+    min-height: 100vh;
+    padding: 48px 24px;
+  }
+
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  /* MASTHEAD */
+  .masthead {
+    border-top: 3px solid #1a1209;
+    border-bottom: 1px solid #1a1209;
+    padding: 10px 0 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+  .masthead-left {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: #6b5a3a;
+    text-transform: uppercase;
+  }
+  .masthead-right {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: #6b5a3a;
+  }
+
+  /* TITLE BLOCK */
+  .title-block {
+    border-bottom: 3px double #1a1209;
+    padding: 32px 0 24px;
+    margin-bottom: 32px;
+    text-align: center;
+  }
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #8b6e3a;
+    margin-bottom: 14px;
+  }
+  .main-title {
+    font-size: 62px;
+    font-weight: 600;
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+  }
+  .main-title em {
+    font-style: italic;
+    font-weight: 400;
+  }
+  .subtitle-rule {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    justify-content: center;
+    margin: 18px 0 14px;
+  }
+  .subtitle-rule::before, .subtitle-rule::after {
+    content: '';
+    flex: 1;
+    max-width: 80px;
+    height: 1px;
+    background: #1a1209;
+  }
+  .subtitle {
+    font-size: 15px;
+    font-style: italic;
+    color: #5a4a2a;
+    letter-spacing: 0.02em;
+  }
+  .meta-line {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: #8b6e3a;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  /* COLUMNS */
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1.6px 1fr;
+    gap: 0;
+    margin-bottom: 32px;
+  }
+  .col-divider {
+    background: #c5b8a0;
+    margin: 0 24px;
+  }
+  .col { padding: 0 4px; }
+
+  /* SECTION HEADERS */
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #8b6e3a;
+    border-bottom: 1px solid #c5b8a0;
+    padding-bottom: 5px;
+    margin-bottom: 14px;
+  }
+
+  /* CONTEXT GRID */
+  .context-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin-bottom: 24px;
+  }
+  .ctx-item {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    gap: 10px;
+    align-start: start;
+  }
+  .ctx-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8b6e3a;
+    padding-top: 2px;
+  }
+  .ctx-text {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #2a1f0e;
+  }
+
+  /* PULL QUOTE */
+  .pull-quote {
+    border-left: 3px solid #1a1209;
+    padding: 10px 16px;
+    margin: 20px 0;
+    background: #ede7d8;
+  }
+  .pull-quote p {
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.5;
+    color: #1a1209;
+  }
+  .pull-quote cite {
+    display: block;
+    font-size: 10.5px;
+    font-family: 'DM Mono', monospace;
+    color: #8b6e3a;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 6px;
+    font-style: normal;
+  }
+
+  /* BODY TEXT */
+  p.body {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: #2a1f0e;
+    margin-bottom: 12px;
+    text-align: justify;
+  }
+  p.body:first-of-type::first-letter {
+    font-size: 38px;
+    font-weight: 600;
+    float: left;
+    line-height: 0.85;
+    margin: 4px 6px 0 0;
+    color: #1a1209;
+  }
+
+  /* CONCEPT CARDS */
+  .concept-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .concept-card {
+    border: 1px solid #c5b8a0;
+    padding: 14px 15px;
+    background: #f9f5ec;
+    position: relative;
+  }
+  .concept-card::before {
+    content: attr(data-num);
+    position: absolute;
+    top: 10px;
+    right: 13px;
+    font-family: 'DM Mono', monospace;
+    font-size: 22px;
+    font-weight: 500;
+    color: #d9c9a8;
+    line-height: 1;
+  }
+  .concept-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #1a1209;
+    padding-right: 28px;
+  }
+  .concept-body {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #4a3a22;
+  }
+
+  /* FULL-WIDTH DIVIDER */
+  .ornament-divider {
+    text-align: center;
+    margin: 28px 0;
+    color: #c5b8a0;
+    font-size: 18px;
+    letter-spacing: 0.4em;
+  }
+
+  /* BOTTOM STRIP */
+  .bottom-strip {
+    border-top: 3px solid #1a1209;
+    border-bottom: 1px solid #1a1209;
+    padding: 8px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 36px;
+  }
+  .bottom-strip span {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: #6b5a3a;
+    text-transform: uppercase;
+  }
+
+  /* VIGENCIA SECTION */
+  .vigencia {
+    background: #1a1209;
+    color: #f5f0e8;
+    padding: 22px 24px;
+    margin: 28px 0;
+  }
+  .vigencia .section-label {
+    color: #c5b8a0;
+    border-color: #4a3a22;
+  }
+  .vigencia p.body {
+    color: #e8dfc8;
+    font-size: 14px;
+  }
+  .vigencia p.body::first-letter {
+    color: #e8dfc8;
+  }
+
+  @media (max-width: 560px) {
+    .main-title { font-size: 40px; }
+    .columns { grid-template-columns: 1fr; }
+    .col-divider { display: none; }
+    .concept-cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="masthead">
+    <span class="masthead-left">Plan Lector · PILEO · Nota visual</span>
+    <span class="masthead-right">Juan Diego León &nbsp;·&nbsp; Grado 11-4 &nbsp;·&nbsp; Junio 2026</span>
+  </div>
+
+  <div class="title-block">
+    <p class="eyebrow">Análisis literario · Franz Kafka · Escrita en 1919</p>
+    <h1 class="main-title"><em>Carta al padre</em></h1>
+    <div class="subtitle-rule">
+      <span class="subtitle">El poder, la culpa y la imposibilidad de ser</span>
+    </div>
+    <p class="meta-line">Colegio Virtual Siglo XXI &nbsp;·&nbsp; Asignatura de Español &nbsp;·&nbsp; Segundo Período &nbsp;·&nbsp; Grado 11°</p>
+  </div>
+
+  <!-- COLUMNS: CONTEXT + IDEA CENTRAL -->
+  <div class="columns">
+    <div class="col">
+      <p class="section-label">Contexto histórico y autobiográfico</p>
+      <div class="context-grid">
+        <div class="ctx-item">
+          <span class="ctx-label">Época</span>
+          <span class="ctx-text">Praga y Viena, inicios del siglo XX. Europa en crisis de valores. Auge del psicoanálisis freudiano.</span>
+        </div>
+        <div class="ctx-item">
+          <span class="ctx-label">Autor</span>
+          <span class="ctx-text">Escritor checo de lengua alemana. Empleado de seguros. Nunca se casó. Murió de tuberculosis en 1924.</span>
+        </div>
+        <div class="ctx-item">
+          <span class="ctx-label">Destinatario</span>
+          <span class="ctx-text">Hermann Kafka, su padre: comerciante exitoso, autoritario, figura dominante en todos los espacios familiares.</span>
+        </div>
+        <div class="ctx-item">
+          <span class="ctx-label">Paradoja</span>
+          <span class="ctx-text">La carta fue escrita pero nunca entregada. Su madre la recibió y se la devolvió al autor sin mostrársela a Hermann.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-divider"></div>
+
+    <div class="col">
+      <p class="section-label">Idea central</p>
+      <p class="body">Kafka no escribe para acusar sino para entender. La carta es un intento de explicarle al padre por qué la relación entre ambos generó en el hijo miedo crónico, bloqueo creativo y una culpa que nunca pudo nombrar del todo.</p>
+      <p class="body">El texto separa intención de efecto: Hermann no tenía que querer dañar a su hijo para haberlo hecho. Esa distinción es filosóficamente clave y anticipa debates que la psicología del siglo XX formalizaría décadas después.</p>
+
+      <div class="pull-quote">
+        <p>"Desde tu sillón gobernabas el mundo. Tu opinión era correcta, la de cualquier otro era una locura."</p>
+        <cite>— Franz Kafka, parafraseado</cite>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONCEPTOS CLAVE -->
+  <p class="section-label">Conceptos clave</p>
+  <div class="concept-cards">
+    <div class="concept-card" data-num="1">
+      <p class="concept-title">El padre como ley absoluta</p>
+      <p class="concept-body">Hermann representa una autoridad que no necesita justificarse porque para él nunca se equivoca. Kafka creció bajo un sistema de reglas arbitrarias e inapelables que nunca podían discutirse.</p>
+    </div>
+    <div class="concept-card" data-num="2">
+      <p class="concept-title">El miedo como herencia</p>
+      <p class="concept-body">No hay violencia física, sino algo más sutil: la mirada de desaprobación, el silencio calculado, la comparación constante. Ese miedo se convirtió en el modo de relacionarse de Kafka con todo.</p>
+    </div>
+    <div class="concept-card" data-num="3">
+      <p class="concept-title">La escritura como escape</p>
+      <p class="concept-body">La literatura fue el único territorio donde su padre no tenía poder. Escribir era, para Kafka, un acto de supervivencia tanto como de creación. Por eso Hermann nunca tomó sus escritos en serio.</p>
+    </div>
+    <div class="concept-card" data-num="4">
+      <p class="concept-title">La imposibilidad del diálogo</p>
+      <p class="concept-body">El hecho de que la carta nunca fuera entregada no es un detalle menor: sugiere que Kafka sabía que la comunicación real con su padre era imposible. El texto existe para él mismo, no para el receptor.</p>
+    </div>
+  </div>
+
+  <!-- VIGENCIA -->
+  <div class="vigencia">
+    <p class="section-label">Ideas presentes en la actualidad</p>
+    <p class="body">Las dinámicas que describe Kafka siguen siendo reconocibles en el mundo contemporáneo: la autoridad que no admite cuestionamiento, la culpa internalizada como mecanismo de control, la dificultad de construir identidad propia cuando se crece bajo una figura que lo llena todo. La psicología actual ha desarrollado conceptos —gaslighting, apego ansioso, parentificación— que describen exactamente los mecanismos que Kafka narra de forma intuitiva. La carta es, en ese sentido, un documento clínico escrito con lenguaje literario, un siglo antes de que esos diagnósticos existieran.</p>
+  </div>
+
+  <div class="ornament-divider">· · ·</div>
+
+  <!-- ELEMENTOS LITERARIOS -->
+  <div class="columns">
+    <div class="col">
+      <p class="section-label">Recursos literarios</p>
+      <p class="body">La carta opera como un ensayo autobiográfico. El tono es deliberadamente directo, casi jurídico en ciertos pasajes: Kafka acumula evidencia, anticipa objeciones, construye un caso. La escritura como tribunal interior.</p>
+      <p class="body">El uso constante de la segunda persona —el "tú" dirigido a Hermann— crea una tensión permanente. El lector siente que está leyendo algo que no le estaba destinado: una experiencia voyerista, incómoda en el mejor sentido.</p>
+    </div>
+
+    <div class="col-divider"></div>
+
+    <div class="col">
+      <p class="section-label">Punto débil reconocido</p>
+      <p class="body">Kafka lo admite explícitamente: la carta es parcial. Imagina la respuesta que su padre daría a cada acusación y concede que esa respuesta también tendría cierta razón. Es un gesto honesto que revela que el texto no puede leerse como retrato objetivo de Hermann.</p>
+      <p class="body">Esa limitación es filosóficamente interesante —habla de cómo construimos a los otros en nuestra mente— pero obliga al lector a mantener distancia crítica frente al documento.</p>
+    </div>
+  </div>
+
+  <div class="bottom-strip">
+    <span>Juan Diego León &nbsp;·&nbsp; 11-4</span>
+    <span>Colegio Virtual Siglo XXI &nbsp;·&nbsp; 2026</span>
+    <span>Nota visual · Guía 1 · Segundo Período</span>
+  </div>
+
+</div>
+</body>
+</html>
